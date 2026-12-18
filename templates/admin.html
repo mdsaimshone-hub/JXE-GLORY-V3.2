@@ -390,6 +390,7 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
                     <div class="field"><label>Match Idle Timeout (sec)</label><input id="eng-idle" type="number" min="8" max="300" value="22"></div>
                     <div class="field"><label>Search Timeout (sec)</label><input id="eng-search" type="number" min="15" max="180" value="45"></div>
                     <div class="field"><label>Token Cache TTL (sec)</label><input id="eng-ttl" type="number" min="300" max="43200" value="21600"></div>
+                    <div class="field" style="grid-column:1/-1"><label>New Match Delay (sec, 0=Instant)</label><input id="eng-delay" type="number" min="0" max="60" step="0.5" value="2"></div>
                 </div>
                 <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="saveEngineSettings()"><i class="fa-solid fa-check"></i> Apply Settings Live</button>
                 <div id="eng-msg" class="msg"></div>
@@ -629,6 +630,7 @@ async function loadEngineSettings(){
         setIfIdle("eng-idle", d.match_idle_timeout);
         setIfIdle("eng-search", d.match_search_timeout);
         setIfIdle("eng-ttl", d.token_cache_ttl);
+        if(d.new_match_delay !== undefined) setIfIdle("eng-delay", d.new_match_delay);
     }catch(e){}
 }
 
@@ -638,6 +640,7 @@ async function saveEngineSettings(){
         match_idle_timeout: parseFloat(document.getElementById("eng-idle").value || "22"),
         match_search_timeout: parseFloat(document.getElementById("eng-search").value || "45"),
         token_cache_ttl: parseInt(document.getElementById("eng-ttl").value || "21600", 10),
+        new_match_delay: parseFloat(document.getElementById("eng-delay").value || "2"),
     };
     const msg = document.getElementById("eng-msg");
     try{
